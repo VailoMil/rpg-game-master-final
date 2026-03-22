@@ -1,20 +1,40 @@
+/**
+ * App.js - Точка входа в приложение
+ * Инициализирует навигацию и системные настройки
+ */
+
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import * as Linking from 'expo-linking';
+import { NavigationContainer } from '@react-navigation/native';
+import AppNavigator from './src/navigation/AppNavigator';
+
+// Настройка глубоких ссылок
+const prefix = Linking.createURL('/');
+const linking = {
+  prefixes: [prefix, 'rpgmaster://', 'https://rpgmaster.app'],
+  config: {
+    screens: {
+      Главная: '',
+      Истории: 'stories',
+      StoryDetail: 'story/:id',
+      Сессии: 'sessions',
+      SessionDetail: 'session/:id',
+      Медиа: 'media',
+      Генераторы: 'generators',
+      Настройки: 'settings',
+    },
+  },
+};
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <NavigationContainer linking={linking}>
+        <AppNavigator />
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
